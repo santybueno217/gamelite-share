@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameLite Share — Assistindo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <div class="logo">
+      <span class="logo-dot"></span>
+      GAMELITE SHARE
+    </div>
+
+    <!-- Vídeo principal -->
+    <div class="viewer-video-container">
+      <video id="remote-video" autoplay playsinline muted></video>
+      <div class="viewer-overlay" id="overlay">
+        <span id="overlay-text">Conectando...</span>
+      </div>
+    </div>
+
+    <!-- Stats do viewer -->
+    <div class="card" style="max-width: 430px;">
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-value" id="stat-fps">—</div>
+          <div class="stat-label">FPS</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-latency">—</div>
+          <div class="stat-label">Latência ms</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-bitrate">—</div>
+          <div class="stat-label">Kbps</div>
+        </div>
+      </div>
+
+      <!-- Controle de volume -->
+      <div class="setting-row" style="margin-top: 8px;">
+        <span class="setting-label">Volume</span>
+        <input type="range" id="volume" min="0" max="1" step="0.05" value="0.8"
+          style="width: 120px; accent-color: var(--accent);">
+      </div>
+
+      <div class="status-bar" id="status" style="margin-top: 12px;">Aguardando stream...</div>
+    </div>
+
+    <div class="footer-text">
+      Conexão direta P2P — latência mínima
+    </div>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

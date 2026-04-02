@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameLite Share — Streamer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <div class="logo">
+      <span class="logo-dot"></span>
+      GAMELITE SHARE
+    </div>
+
+    <div class="card">
+
+      <!-- Stats HUD -->
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-value" id="stat-fps">—</div>
+          <div class="stat-label">FPS</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-latency">—</div>
+          <div class="stat-label">Latência ms</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-viewers">0</div>
+          <div class="stat-label">Viewers</div>
+        </div>
+      </div>
+
+      <!-- Botão principal -->
+      <button class="btn-main" id="btn-start">▶ INICIAR TRANSMISSÃO</button>
+
+      <!-- Status -->
+      <div class="status-bar" id="status">Pronto para transmitir</div>
+
+      <!-- Link de convite -->
+      <div class="invite-box" id="invite-box">
+        <div class="invite-label">🔗 Link de convite</div>
+        <div class="invite-link-row">
+          <input class="invite-link" id="invite-link" readonly>
+          <button class="btn-copy" id="btn-copy">Copiar</button>
+        </div>
+      </div>
+
+      <!-- Configurações -->
+      <div class="settings">
+
+        <div class="setting-row">
+          <span class="setting-label">FPS limite</span>
+          <select class="setting-select" id="cfg-fps">
+            <option value="15">15 FPS (ultra leve)</option>
+            <option value="24">24 FPS (leve)</option>
+            <option value="30" selected>30 FPS (recomendado)</option>
+            <option value="60">60 FPS (pesado)</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-label">Resolução</span>
+          <select class="setting-select" id="cfg-res">
+            <option value="480">480p (ultra leve)</option>
+            <option value="720" selected>720p (recomendado)</option>
+            <option value="1080">1080p (pesado)</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-label">Codec</span>
+          <select class="setting-select" id="cfg-codec">
+            <option value="H264" selected>H.264 (HW acelerado)</option>
+            <option value="VP8">VP8 (software)</option>
+            <option value="VP9">VP9 (melhor qualidade)</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-label">Áudio</span>
+          <label class="toggle">
+            <input type="checkbox" id="cfg-audio">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-label">Modo Ultra Leve 🚀</span>
+          <label class="toggle">
+            <input type="checkbox" id="cfg-ultralight">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-text">
+      P2P via WebRTC — nenhum vídeo passa pelo servidor
+    </div>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="streamer.js"></script>
+</body>
+</html>
